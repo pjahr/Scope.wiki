@@ -23,8 +23,12 @@ Those implementations provide
 * a visual representation of the viewer (the 'view'),
 * and some minor configuration/markup to help Scope discover this functionality.
 
-When this is done (compiled into an assembly and placed in Scopes 'plugins' directory, ***Scope*** can discover the viewer factory as an additional service during **composition time**. During this short period of time during the start of the application, all the assemblies in the plugins directory are scanned and their additional functionality is integrated into the application. When the user opens a P4k file and selects an appropriate file, the new viewer should display its user interface. That was the **Inversion of Control (IoC)** part doing its work. Instead of you calling some framework function, you provided a function and the framework/application called you - that is meant with inversion of (who is in) control (of the calls).
-**Benefit 1**: a contributor can concentrate on her specific solution (providing a viewer) and does not necessarily need to understand the whole application.
+When this is done (compiled into an assembly and placed in Scopes 'plugins' directory, ***Scope*** can discover the viewer factory as an additional service during **composition time**. During this short period of time during the start of the application, all the assemblies in the plugins directory are scanned and their additional functionality is integrated into the application. When the user opens a P4k file and selects an appropriate file, the new viewer should display its user interface.
+That was the **Inversion of Control (IoC)** part doing its work. Instead of you calling some framework function, you provided a function and the framework/application called you - that is meant with *inversion of* (who is in) *control* (of the calls).
+**Benefit 1**: a contributor can concentrate on her specific solution (providing a viewer) and does not necessarily need to understand/modify the whole application.
+
+The second pattern that is related to the first is **Dependency Injection(DI)**.
+Imagine, the contributor wants to employ some service the application provides, eg. write success or error messages to the app log. There is a log service in the application that is also represented as an interface in the API. But how does the plugin viewer acquire a reference to this log service?
 
 # How to create a viewer plugin (details)
 
