@@ -12,3 +12,16 @@ We want to be able to evolve the application as well as the extension points. Co
 
 To achieve that, we use an approach that is widely used in software development to manage dependencies and reduce the coupling between the many different elements of the software. It is called Inversion of Control/Dependency Injection (IoC/DI).
 I won't go into the details of the pattern but try to demonstrate the benefits of using it with an example.
+
+## How to create a viewer plugin (concept)
+Imagine a contributor who wants to create a new 'viewer' for the currently selected file, e.g. a JPEG. 
+The contributor should not need to check out the whole Scope application source code, alter it and make a pull request that has to be reviewed and merged - just to create a 'viewer' plugin.
+Scope provides an API that allows contributors to create a 'viewer' for the currently selected file. The API provides an interface that looks like this:
+```(csharp)
+public interface IFileViewerFactory
+{
+  bool CanHandle(IFile file);
+  IFileViewer Create(IFile file);
+}
+```
+
