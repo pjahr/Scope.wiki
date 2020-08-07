@@ -15,6 +15,8 @@ I won't go into the details of the pattern but try to demonstrate the benefits o
 
 Imagine a contributor who wants to create a new 'viewer' for the currently selected file, e.g. a JPEG. 
 The contributor should not need to check out the whole Scope application source code, alter it and make a pull request that has to be reviewed and merged - just to create a 'viewer' plugin.
+
+
 ***Scope*** provides an API that allows contributors to create a 'viewer' for the currently selected file. The contributor creates a new project (suggested is a .NET C# WPF User Control) that implements some interfaces of the Scope API.
 Those implementations provide
 
@@ -24,7 +26,9 @@ Those implementations provide
 * and some minor configuration/markup to help Scope discover this functionality.
 
 When this is done (compiled into an assembly and placed in Scopes 'plugins' directory, ***Scope*** can discover the viewer factory as an additional service during **composition time**. During this short period of time during the start of the application, all the assemblies in the plugins directory are scanned and their additional functionality is integrated into the application. When the user opens a P4k file and selects an appropriate file, the new viewer should display its user interface.
+
 That was the **Inversion of Control (IoC)** part doing its work. Instead of you calling some framework function, you provided a function and the framework/application called you - that is meant with *inversion of* (who is in) *control* (of the calls).
+
 **Benefit 1**: a contributor can concentrate on her specific solution (providing a viewer) and does not necessarily need to understand/modify the whole application.
 
 The second pattern that is related to the first is **Dependency Injection(DI)**.
