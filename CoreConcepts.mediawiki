@@ -7,21 +7,27 @@ To achieve those goals, the application provides
 
 # Extensibility
 
-**Scope** is meant to be a collaborative endeavor. To allow developers to extend the application in certain areas, we provide a set of 'plugin' APIs or 'extension points'.
+*Scope* is meant to be a collaborative endeavor. To allow developers to extend the application in certain areas, we provide a set of 'plugin' APIs or 'extension points'.
 We want to be able to evolve the application as well as the extension points. Contributors should be able to create extensions without the need of altering the source code of the main application.
 
 To achieve that, we use an approach that is widely used in software development to manage dependencies and reduce the coupling between the many different elements of the software. It is called Inversion of Control/Dependency Injection (IoC/DI).
 I won't go into the details of the pattern but try to demonstrate the benefits of using it with an example.
 
 ## How to create a viewer plugin (concept)
+
 Imagine a contributor who wants to create a new 'viewer' for the currently selected file, e.g. a JPEG. 
 The contributor should not need to check out the whole Scope application source code, alter it and make a pull request that has to be reviewed and merged - just to create a 'viewer' plugin.
-Scope provides an API that allows contributors to create a 'viewer' for the currently selected file. The API provides an interface that looks like this:
-```(csharp)
-public interface IFileViewerFactory
-{
-  bool CanHandle(IFile file);
-  IFileViewer Create(IFile file);
-}
-```
+Scope provides an API that allows contributors to create a 'viewer' for the currently selected file. The contributor creates a new project (suggested is a .NET C# WPF User Control) that implements some interfaces of the Scope API.
+Those implementations provide
+ * a factory for the viewer that can decide whether its viewer instances are applicable for the current file,
+ * an implementation of the viewer behavior (the 'view model' in our terms),
+ * a visual representation of the viewer (the 'view'),
+ * and some minor configuration/markup to help Scope discover this functionality.
 
+When this is done (compiled into an assembly and placed in Scopes 'plugins' directory, Scope can discover the viewer factory as an additional service during **composition time**.
+
+## How to create a viewer plugin (details)
+
+// TODO: 
+ * Write up the whole process including all the interfaces needed.
+ * Provide a 'real' demo implementation to follow this guide inside Scope solution.
