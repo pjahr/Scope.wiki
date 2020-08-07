@@ -33,10 +33,12 @@ So, a contributor can concentrate on her specific solution (providing a viewer) 
 
 The second pattern that is related to the first is **Dependency Injection(DI)**.
 Imagine, the contributor wants to employ some service the application provides, eg. write success or error messages to the app log. There is a log service in the application that is also represented as an interface in the API. But how does the plugin viewer acquire a reference to this log service?
-Usually an instance of a class receives its dependencies (references to other objects) via the constructor call or property setters. That is basically what is meant by dependency injection. As we can not predict which services a plugin developer wants to use inside his plugins the only option to supply the applications services would be to inject them all (or inject a single object that provides all of them as properties).
+
+Usually an instance of a class receives its dependencies (references to other objects) via the constructor call or property setters. That is basically what is meant by dependency injection. As we can not predict which services a plugin developer wants to use inside his plugins the only option to supply the applications services would be to inject them all (or inject a single object that provides all of them as properties).</br>
+But by using the same technique that let us employ IoC, we can improve the dependency handling for the plugin developers. In the given example, the contributor can simply add required interface (the log service) as a constructor parameter of his viewer factory. The application will try to satisfy the requested dependency during composition time.
 
 # How to create a viewer plugin (details)
 
-// TODO: 
+// TODO (on new page): 
 * Write up the whole process including all the interfaces needed.
 * Provide a 'real' demo implementation to follow this guide inside Scope solution.
